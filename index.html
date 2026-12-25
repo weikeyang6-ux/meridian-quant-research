@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What does a backtest inherit? | Meridian Quant Research</title>
+  <meta name="description" content="Weike Yang compares two opening portfolios in a historical simulation of Chinese A-shares to explain why identical signals produced different trades.">
+  <meta name="author" content="Weike Yang">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="contact.js" defer></script>
+</head>
+<body>
+<header class="mast container">
+  <a class="brand" href="#top" aria-label="Meridian Quant Research home"><svg viewBox="0 0 48 36" width="48" height="36" aria-hidden="true"><path d="M0 36 12 0h6L6 36zm10 0L22 0h6L16 36zm10 0L32 0h6L26 36zm10 0L42 0h6L36 36z"/></svg><span>Meridian</span> <span>Quant <br>Research</span></a>
+  <div class="byline"><a href="#author">By Weike Yang</a></div>
+</header>
+<main>
+<section class="hero container" aria-label="Historical simulation">
+  <div class="opening">
+    <h1>What does a <br>backtest inherit?</h1>
+    <p class="lede">Identical signals produced different trades in two historical A&#8209;share simulations.</p>
+    <fieldset class="switcher">
+      <legend>Opening portfolio on 4 Jan 2021</legend>
+      <input class="pick" type="radio" name="opening" id="carry" value="carry" aria-controls="reading" checked>
+<label for="carry"><span class="choice"><span class="radio" aria-hidden="true"></span>Carry portfolios forward</span></label><input class="pick" type="radio" name="opening" id="fresh" value="fresh" aria-controls="reading">
+<label for="fresh"><span class="choice"><span class="radio" aria-hidden="true"></span>Start with equal cash</span></label>
+    </fieldset>
+    <output for="carry fresh" id="reading" class="reading" aria-live="polite" aria-atomic="true">
+      <span class="value"><strong class="num carried">95</strong><strong class="num reset">2,549</strong><span>buys in one baseline configuration<br><span class="period"><time datetime="2021-01-04">4 Jan 2021</time> to <time datetime="2025-12-31">31 Dec 2025</time></span></span></span>
+      <span class="note carried">Prior holdings and commitments carried over.</span>
+      <span class="note reset">Equal cash, no holdings or commitments.</span>
+    </output>
+  </div>
+  <figure class="plot">
+    <figcaption class="origin">Circle area<br>shows buys</figcaption>
+    <svg class="area-chart" viewBox="-2 -258 510 516" role="img" aria-label="Circle area represents buys in one baseline configuration. Carry portfolios forward, 95. Start with equal cash, 2,549.">
+      <circle class="outer" cx="245" cy="0" r="245"/>
+      <path class="engraving" d="M 104.48 0a52.24 52.24 0 1 0 -104.48 0a52.24 52.24 0 1 0 104.48 0M 114.37 0a57.18 57.18 0 1 0 -114.37 0a57.18 57.18 0 1 0 114.37 0M 124.25 0a62.13 62.13 0 1 0 -124.25 0a62.13 62.13 0 1 0 124.25 0M 134.14 0a67.07 67.07 0 1 0 -134.14 0a67.07 67.07 0 1 0 134.14 0M 144.02 0a72.01 72.01 0 1 0 -144.02 0a72.01 72.01 0 1 0 144.02 0M 153.91 0a76.95 76.95 0 1 0 -153.91 0a76.95 76.95 0 1 0 153.91 0M 163.79 0a81.90 81.90 0 1 0 -163.79 0a81.90 81.90 0 1 0 163.79 0M 173.68 0a86.84 86.84 0 1 0 -173.68 0a86.84 86.84 0 1 0 173.68 0M 183.56 0a91.78 91.78 0 1 0 -183.56 0a91.78 91.78 0 1 0 183.56 0M 193.45 0a96.72 96.72 0 1 0 -193.45 0a96.72 96.72 0 1 0 193.45 0M 203.33 0a101.67 101.67 0 1 0 -203.33 0a101.67 101.67 0 1 0 203.33 0M 213.22 0a106.61 106.61 0 1 0 -213.22 0a106.61 106.61 0 1 0 213.22 0M 223.10 0a111.55 111.55 0 1 0 -223.10 0a111.55 111.55 0 1 0 223.10 0M 232.99 0a116.49 116.49 0 1 0 -232.99 0a116.49 116.49 0 1 0 232.99 0M 242.87 0a121.44 121.44 0 1 0 -242.87 0a121.44 121.44 0 1 0 242.87 0M 252.76 0a126.38 126.38 0 1 0 -252.76 0a126.38 126.38 0 1 0 252.76 0M 262.64 0a131.32 131.32 0 1 0 -262.64 0a131.32 131.32 0 1 0 262.64 0M 272.53 0a136.26 136.26 0 1 0 -272.53 0a136.26 136.26 0 1 0 272.53 0M 282.41 0a141.21 141.21 0 1 0 -282.41 0a141.21 141.21 0 1 0 282.41 0M 292.30 0a146.15 146.15 0 1 0 -292.30 0a146.15 146.15 0 1 0 292.30 0M 302.18 0a151.09 151.09 0 1 0 -302.18 0a151.09 151.09 0 1 0 302.18 0M 312.07 0a156.03 156.03 0 1 0 -312.07 0a156.03 156.03 0 1 0 312.07 0M 321.95 0a160.98 160.98 0 1 0 -321.95 0a160.98 160.98 0 1 0 321.95 0M 331.84 0a165.92 165.92 0 1 0 -331.84 0a165.92 165.92 0 1 0 331.84 0M 341.72 0a170.86 170.86 0 1 0 -341.72 0a170.86 170.86 0 1 0 341.72 0M 351.61 0a175.80 175.80 0 1 0 -351.61 0a175.80 175.80 0 1 0 351.61 0M 361.49 0a180.75 180.75 0 1 0 -361.49 0a180.75 180.75 0 1 0 361.49 0M 371.38 0a185.69 185.69 0 1 0 -371.38 0a185.69 185.69 0 1 0 371.38 0M 381.26 0a190.63 190.63 0 1 0 -381.26 0a190.63 190.63 0 1 0 381.26 0M 391.15 0a195.57 195.57 0 1 0 -391.15 0a195.57 195.57 0 1 0 391.15 0M 401.03 0a200.52 200.52 0 1 0 -401.03 0a200.52 200.52 0 1 0 401.03 0M 410.92 0a205.46 205.46 0 1 0 -410.92 0a205.46 205.46 0 1 0 410.92 0M 420.80 0a210.40 210.40 0 1 0 -420.80 0a210.40 210.40 0 1 0 420.80 0M 430.69 0a215.34 215.34 0 1 0 -430.69 0a215.34 215.34 0 1 0 430.69 0M 440.57 0a220.29 220.29 0 1 0 -440.57 0a220.29 220.29 0 1 0 440.57 0M 450.46 0a225.23 225.23 0 1 0 -450.46 0a225.23 225.23 0 1 0 450.46 0M 460.34 0a230.17 230.17 0 1 0 -460.34 0a230.17 230.17 0 1 0 460.34 0M 470.23 0a235.11 235.11 0 1 0 -470.23 0a235.11 235.11 0 1 0 470.23 0M 480.11 0a240.06 240.06 0 1 0 -480.11 0a240.06 240.06 0 1 0 480.11 0"/>
+      <circle class="inner" cx="47.2980209459766" cy="0" r="47.2980209459766"/>
+      <path class="leader-halo" d="M 38 0 V 191 M 391 -155 L 437 -201"/>
+      <path class="leader" d="M 38 0 V 191 M 391 -155 L 437 -201"/>
+    </svg>
+    <span aria-hidden="true" class="pin pin-carry"><b class="num">95</b>Carried</span>
+    <span aria-hidden="true" class="pin pin-fresh"><b class="num">2,549</b>Equal cash</span>
+  </figure>
+</section>
+<section class="boundary field">
+  <div class="container">
+   <div class="horizon num"><span><time datetime="2021-01-04">4 Jan 2021</time></span><span>1,212 trading days</span><span><time datetime="2025-12-31">31 Dec 2025</time></span></div>
+   <h2>What carried into 2021?</h2>
+   <div class="fork">
+    <p class="premise">Both replays kept the same warm&#8209;up history and pre&#8209;order signals for each rule.</p>
+    <dl>
+     <div><dt>Following existing accounts</dt>
+     <dd>Existing holdings could tie up cash or occupy the last slot, blocking a buy.</dd></div>
+     <div><dt>Comparing rules on equal terms</dt>
+     <dd>The reset equalized cash and cleared positions and commitments once, at the open.</dd></div>
+    </dl>
+   </div>
+  </div>
+ </section>
+<section class="results container" id="results">
+  <div class="result-intro">
+   <h2>Which side <br>lost less?</h2>
+   <p>Each of 12 configurations paired 4 alternatives with one baseline. Differences are cash amounts.</p>
+  </div>
+  <figure class="comparison-chart">
+   <figcaption>48 pairs by realized P&amp;L after costs, alternative minus baseline</figcaption>
+   <div class="comparison ">
+   <div class="row-name">Carried portfolios</div>
+   <div class="measure">
+    <div class="halves num"><span>46 negative</span><span>2 positive</span></div>
+    <div class="halves rails" aria-hidden="true">
+     <div><i style="--share:95.83333333333334%"></i></div><div><i style="--share:4.166666666666666%"></i></div>
+    </div>
+    
+   </div>
+  </div>
+   <div class="comparison all-loss">
+   <div class="row-name">Equal cash</div>
+   <div class="measure">
+    <div class="halves num"><span>0 negative</span><span>48 positive</span></div>
+    <div class="halves rails" aria-hidden="true">
+     <div><i style="--share:0%"></i></div><div><i style="--share:100%"></i></div>
+    </div>
+    <p class="loss-note">All 60 reset accounts realized net losses after costs.</p>
+   </div>
+  </div>
+  </figure>
+  <div class="changes">
+   <p><span class="num">46</span> differences turned positive. <span class="num">2</span> stayed positive.</p>
+   <p>After reset, a positive difference means the alternative lost less.</p>
+  </div>
+ </section>
+<section class="limits">
+  <div class="container">
+   <h2>What the reversal leaves open</h2>
+   <dl class="cautions">
+    <div><dt>Attribution</dt><dd>Cash, holdings, capacity and settlement changed together. The effect of cash alone remains unknown.</dd></div>
+    <div><dt>Returns</dt><dd>Carried accounts started with unequal capital. Cash differences cannot rank returns.</dd></div>
+    <div><dt>Independence</dt><dd>Shared baselines and dates make these pairs dependent.</dd></div>
+    <div><dt>Profitability</dt><dd>This previously examined sample establishes neither profitability nor a market rule.</dd></div>
+   </dl>
+  </div>
+ </section>
+<section class="example container" id="example">
+  <h2>Synthetic example</h2>
+  <div class="experiment">
+   <div>
+    <p>Orders A, B and C cost 100 units each. All arrive before any sale settles.</p>
+    <p>The baseline tries each in sequence. With 100, buying A blocks B and C.</p>
+   </div>
+   <table class="num">
+    <caption>Opening cash and realized losses</caption>
+    <thead><tr><th scope="col">Account</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">P&amp;L</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">Baseline <span>100</span></th><td>−8</td><td class="miss">Blocked</td><td class="miss">Blocked</td><td>−8</td></tr>
+     <tr><th scope="row">Baseline <span>300</span></th><td>−8</td><td>−11</td><td>−5</td><td>−24</td></tr>
+     <tr><th scope="row">Alternative <span>300</span></th><td class="miss">Skipped</td><td>−11</td><td>−5</td><td>−16</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="both">The alternative skips A and loses 16 both times.</p>
+  <dl class="equations">
+   <div>
+   <dt>Baseline opens with 100</dt>
+   <dd class="num">−16 − (−8) = <b>−8</b></dd>
+  </div>
+   <div>
+   <dt>Baseline opens with 300</dt>
+   <dd class="num">−16 − (−24) = <b>+8</b></dd>
+  </div>
+  </dl>
+ </section>
+<section class="offline">
+  <div class="container">
+   <h2>Replay the three orders</h2>
+   <div class="files">
+    <div><p>Save both files together. Run offline with Python 3.9 or later.</p>
+     <code>python3 -B replay_checks.py</code>
+     <p>Compare the output with <span>expected.json</span>.</p>
+    </div>
+    <div class="downloads">
+     <a href="example/replay_checks.py" download="replay_checks.py"><svg viewBox="0 0 24 24" height="20" width="20" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>replay_checks.py</a><a href="example/expected.json" download="expected.json"><svg viewBox="0 0 24 24" height="20" width="20" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>expected.json</a>
+    </div>
+   </div>
+   <p class="bounds">This cash-only example cannot reproduce the historical counts.</p>
+  </div>
+ </section>
+<section class="proposal field" id="proposal">
+  <div class="container">
+   <h2>Proposed research</h2>
+   <p class="question">Can an AI agent find the first order that changed?</p>
+   <p>With signals fixed, the agent would explain the reversal using timestamps from both accounts. Unchanged controls would test for false alarms. No results are reported.</p>
+  </div>
+ </section>
+</main>
+<footer id="author" class="container">
+ <div class="author">
+  <h2>Weike Yang</h2>
+  <p>Independent researcher covering Chinese A&#8209;shares and global equities.</p>
+ </div>
+ <div class="contact">
+  <a href="mailto:yangweike@meridianquantresearch.com" class="email">yangweike@meridianquantresearch.com</a>
+  <button type="button" id="copy" hidden>Copy email</button>
+  <span role="status" id="feedback"></span>
+ </div>
+ <div class="colophon">
+  <a href="#top">Meridian Quant Research</a>
+  <p>For research and discussion only. Historical simulations provide no assurance of future results.</p>
+ </div>
+</footer>
+</body>
+</html>
