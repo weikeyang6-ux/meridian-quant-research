@@ -1,0 +1,50 @@
+{
+  "cases": {
+    "carry_forward": {
+      "baseline": {
+        "available_at_open": 100,
+        "blocked": [
+          "B",
+          "C"
+        ],
+        "bought": [
+          "A"
+        ],
+        "realized_pnl": -8
+      },
+      "candidate": {
+        "available_at_open": 300,
+        "blocked": [],
+        "bought": [
+          "B",
+          "C"
+        ],
+        "realized_pnl": -16
+      },
+      "difference": -8
+    },
+    "fresh_start": {
+      "baseline": {
+        "available_at_open": 300,
+        "blocked": [],
+        "bought": [
+          "A",
+          "B",
+          "C"
+        ],
+        "realized_pnl": -24
+      },
+      "candidate": {
+        "available_at_open": 300,
+        "blocked": [],
+        "bought": [
+          "B",
+          "C"
+        ],
+        "realized_pnl": -16
+      },
+      "difference": 8
+    }
+  },
+  "evidence": "Synthetic example"
+}
